@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Narrateur — Whippin World</title>
+
+<!--
+  Cette page sert de démo/hébergement autonome du widget (usage direct
+  ou en <iframe>). Le bloc <style> ci-dessous NE FAIT PAS partie du
+  widget lui-même : il ne fait que rendre CETTE page transparente afin
+  qu'une iframe pointant dessus laisse voir le site parent en dessous.
+  Si tu intègres le widget directement dans une page existante (voir
+  section « Intégration directe » de la réponse), tu n'as pas besoin
+  de ce bloc : ne copie que la <div id="whippin-narrator-widget"> et
+  les fichiers style.css / script.js.
+-->
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+</style>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  Conteneur racine du widget. Tout le CSS de style.css est scopé sous
+  cet id : rien ne modifie les styles de la page qui l'accueille.
+  data-mode="transparent" est la valeur par défaut ; passe-la à
+  "fallback" pour forcer le cadre blanc de secours (voir style.css,
+  section FALLBACK). Le script bascule aussi automatiquement en
+  fallback si le navigateur ne supporte pas backdrop-filter.
+-->
+<div id="whippin-narrator-widget" class="wnw" data-mode="transparent">
+  <div class="wnw__frame" id="wnw-frame">
+
+    <div class="wnw__seal" aria-hidden="true">
+      <svg viewBox="0 0 40 40" class="wnw__seal-svg">
+        <circle cx="20" cy="20" r="17.5" class="wnw__seal-ring"></circle>
+        <circle cx="14.5" cy="20" r="6.5" class="wnw__seal-glyph"></circle>
+        <circle cx="25.5" cy="20" r="6.5" class="wnw__seal-glyph"></circle>
+      </svg>
+    </div>
+
+    <p class="wnw__eyebrow" id="wnw-speaker">Le Narrateur</p>
+
+    <div class="wnw__body">
+      <p class="wnw__text" id="wnw-text" aria-hidden="true"></p>
+      <p class="wnw__sr-only" id="wnw-live" aria-live="polite"></p>
+    </div>
+
+    <p class="wnw__hint" id="wnw-hint" hidden>cliquer pour passer</p>
+
+    <nav class="wnw__choices" id="wnw-choices" aria-label="Réponses possibles" hidden></nav>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
